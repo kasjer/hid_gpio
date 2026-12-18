@@ -27,7 +27,7 @@ project.repositories:
 #
 repository.apache-mynewt-core:
     type: github
-    vers: 9e0766d467322e11a5b5d34fbc51d2a5b5852c1c-commit
+    vers: 25d1a2601ee1c5b380075b3368e2034eecbf53df-commit
     branch: master
     user: apache
     repo: mynewt-core
