@@ -1,0 +1,26 @@
+syscfg.vals:
+    SHELL: 0
+
+    # HID GPIO bits 0..6 switch power of hub ports 1..7 (PORTENx)
+    HID_GPIO_PIN0: BSP_PORTEN1_PIN
+    HID_GPIO_PIN1: BSP_PORTEN2_PIN
+    HID_GPIO_PIN2: BSP_PORTEN3_PIN
+    HID_GPIO_PIN3: BSP_PORTEN4_PIN
+    HID_GPIO_PIN4: BSP_PORTEN5_PIN
+    HID_GPIO_PIN5: BSP_PORTEN6_PIN
+    HID_GPIO_PIN6: BSP_PORTEN7_PIN
+
+    # hal_system_reset() executes bkpt when debugger is attached (C_DEBUGEN stays
+    # set until power cycle), that would halt DFU detach reboot with J-Link connected.
+    HAL_ENABLE_SOFTWARE_BREAKPOINTS: 0
+
+    USBD_DFU_RUNTIME: 1
+    USBD_DFU_MAGIC_NVREG: 2
+    USBD_WINDOWS_COMP_ID: 1
+    USBD_WINDOWS_COMP_INTERFACE: 1
+    USBD_DFU_SLOT_NAME: '"App @0x08020000*374kB"'
+    USBD_VENDOR_STRING: '"Codecoup"'
+    USBD_PRODUCT_STRING: '"CodeHUB411"'
+
+syscfg.vals.UART_0:
+    SHELL: 0

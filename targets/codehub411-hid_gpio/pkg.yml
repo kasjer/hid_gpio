@@ -1,0 +1,12 @@
+pkg.name: "targets/codehub411-hid_gpio"
+pkg.type: target
+pkg.description: 
+pkg.author: 
+pkg.homepage:
+
+pkg.deps.USBD_DFU_RUNTIME:
+    - "@apache-mynewt-core/hw/usb/tinyusb/dfu"
+
+pkg.deps.UART_0:
+    - "@apache-mynewt-core/sys/console"
+

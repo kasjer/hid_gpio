@@ -1,0 +1,12 @@
+pkg.name: "targets/codehub411-boot"
+pkg.type: target
+pkg.description: 
+pkg.author: 
+pkg.homepage:
+
+pkg.deps.MSC:
+    - "@apache-mynewt-core/hw/usb/tinyusb/msc_fat_view"
+
+pkg.deps.DFU:
+    - "@apache-mynewt-core/hw/usb/tinyusb/dfu"
+
