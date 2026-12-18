@@ -186,6 +186,10 @@ tud_hid_set_report_cb(uint8_t itf, uint8_t report_id, hid_report_type_t report_t
         // Feature report 5, each bit activates GPIO defined in syscfg HID_GPIO_PINx
         for (int i = 0; i < 8; ++i) {
             bool ignore = false;
+            if (pins[i] < 0) {
+                // No GPIO assigned to this bit, state stays 'u'
+                continue;
+            }
             switch (buffer[i]) {
             case '0':
                 hal_gpio_init_out(pins[i], 1 ^ MYNEWT_VAL_HID_GPIO_ACTIVE_LEVEL);
