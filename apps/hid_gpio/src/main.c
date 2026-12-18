@@ -32,8 +32,12 @@
 #include <device/dcd.h>
 #include <class/hid/hid.h>
 
-/* For LED toggling */
+/* For LED toggling, -1 when board has no LED */
+#ifdef LED_BLINK_PIN
 int g_led_pin = LED_BLINK_PIN;
+#else
+int g_led_pin = -1;
+#endif
 
 /* The timer callout */
 static struct os_callout blinky_callout;
@@ -63,7 +67,9 @@ timer_ev_cb(struct os_event *ev)
 {
     assert(ev != NULL);
 
-    hal_gpio_toggle(g_led_pin);
+    if (g_led_pin >= 0) {
+        hal_gpio_toggle(g_led_pin);
+    }
 
 //    os_callout_reset(&blinky_callout, blink_time[host_state]);
     os_callout_reset(&blinky_callout, OS_TICKS_PER_SEC);
@@ -168,10 +174,8 @@ tud_hid_set_report_cb(uint8_t itf, uint8_t report_id, hid_report_type_t report_t
     // Report 1, Keyboard LEDs
     if (report_id == 1) {
         // Bit 0 - Num-lock
-        if (buffer[0] & 1) {
-            hal_gpio_write(LED_BLINK_PIN, 1);
-        } else {
-            hal_gpio_write(LED_BLINK_PIN, 0);
+        if (g_led_pin >= 0) {
+            hal_gpio_write(g_led_pin, buffer[0] & 1);
         }
         // Num-Lock + Scroll-Lock + Caps-Lock -> Reset to bootloader
         if ((buffer[0] & 7) == 7) {
